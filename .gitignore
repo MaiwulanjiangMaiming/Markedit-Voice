@@ -1,0 +1,19 @@
+node_modules/
+.DS_Store
+
+# Local speech runtime, downloaded models and session credentials
+.venv/
+__pycache__/
+*.pyc
+*.onnx
+*.onnx.json
+*.part
+session.json
+engine.lock
+.env
+.env.*
+
+# Local macOS voice comparisons (not used by the extension)
+samples/Meijia.mp3
+samples/Sinji.mp3
+samples/Tingting.mp3
