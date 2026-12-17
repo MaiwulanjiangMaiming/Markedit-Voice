@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="198" height="42" viewBox="0 0 198 42" role="img" aria-label="Add to MarkEdit">
+  <rect width="198" height="42" rx="12" fill="#63dfc4"/>
+  <path transform="translate(13 9)" d="M3 14v-2a9 9 0 0 1 18 0v2 M3 13h4v8H5a2 2 0 0 1-2-2z M21 13h-4v8h2a2 2 0 0 0 2-2z" fill="none" stroke="#092923" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="113" y="27" text-anchor="middle" font-family="system-ui, Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#092923">Add to MarkEdit</text>
+</svg>

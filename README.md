@@ -1,8 +1,10 @@
 # MarkEdit Voice
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md) · [Releases](https://github.com/MaiwulanjiangMaiming/Markedit-Voice/releases) · [MIT](LICENSE)
 
 Listen to Markdown in [MarkEdit](https://github.com/MarkEdit-app/MarkEdit) on macOS. **Option-click any sentence** to start there, then follow the highlight as the page scrolls. MarkEdit Voice switches between English and Chinese voices sentence by sentence. You can start with the voices already on your Mac.
+
+[![Add to MarkEdit](docs/images/add-to-markedit.svg)](https://maiwulanjiangmaiming.github.io/Markedit-Voice/)
 
 ![MarkEdit Voice reads an excerpt from The Rainy Day Bookshop. The highlight moves with the sentence counter, then the headphones button returns.](docs/images/reading-en.gif)
 
@@ -12,7 +14,9 @@ Listen to Markdown in [MarkEdit](https://github.com/MarkEdit-app/MarkEdit) on ma
 
 ## Install
 
-Open MarkEdit once, then quit it with **⌘Q**. Choose one of the two methods below. Both use the prebuilt extension in this repository.
+On a Mac with MarkEdit installed, open the [installation page](https://maiwulanjiangmaiming.github.io/Markedit-Voice/) and click **Add to MarkEdit**. MarkEdit asks you to confirm a direct download from GitHub. Check that the address matches the [release asset](https://github.com/MaiwulanjiangMaiming/Markedit-Voice/releases/download/v0.3.0/markedit-voice.js), then confirm and relaunch MarkEdit. Open a Markdown file and press **⌥⌘R**.
+
+For manual installation, open MarkEdit once, quit with **⌘Q** and choose either Finder or Terminal below.
 
 ### With Finder
 
@@ -98,7 +102,9 @@ Piper sends one sentence at a time to a helper on `127.0.0.1` using a random ses
 
 ## Update or uninstall
 
-Quit MarkEdit first and reopen it afterwards. Use the same method you used to install.
+If you used **Add to MarkEdit**, open the extension manager in MarkEdit to manage or remove the installed script. For a direct update, use the installation page for the new release. Relaunch MarkEdit to apply changes.
+
+For manual installs, quit MarkEdit first and reopen it afterwards. Use the same method you used to install.
 
 | Method | Update | Uninstall |
 | --- | --- | --- |
@@ -106,6 +112,10 @@ Quit MarkEdit first and reopen it afterwards. Use the same method you used to in
 | Terminal | In the cloned folder, run `git pull --ff-only`, then `node scripts/install.js`. | Run `node scripts/install.js remove` in the project folder. |
 
 The installer leaves other scripts alone and refuses to replace or remove a manually copied file. To remove Piper and all downloaded models as well, wait for the helper to exit, then move `~/Library/Application Support/MarkEdit Voice/` to the Trash.
+
+## License
+
+MarkEdit Voice code is available under the [MIT License](LICENSE). The separately installed Piper runtime and voice models have their own licenses.
 
 ## Development
 

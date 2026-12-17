@@ -1,8 +1,10 @@
 # MarkEdit Voice
 
-[English](README.md) · **简体中文**
+[English](README.md) · **简体中文** · [版本下载](https://github.com/MaiwulanjiangMaiming/Markedit-Voice/releases) · [MIT 许可证](LICENSE)
 
 在 Mac 上用 [MarkEdit](https://github.com/MarkEdit-app/MarkEdit) 边看边听 Markdown。**按住 Option 点任意一句**，就从那句开始读。当前句会高亮，页面会跟着朗读自动滚动。中英文可以分别选声音，插件会按句子切换。用 Mac 自带的声音就能开始听。
+
+[![添加到 MarkEdit](docs/images/add-to-markedit.svg)](https://maiwulanjiangmaiming.github.io/Markedit-Voice/#zh)
 
 ![朗读《雨天书店》片段时，高亮和播放条上的句序同步变化，最后收起为耳机按钮。](docs/images/reading-zh.gif)
 
@@ -12,7 +14,9 @@
 
 ## 安装
 
-先打开一次 MarkEdit，再按 **⌘Q** 完全退出。下面两种方法任选一种，都使用仓库里已经构建好的扩展。
+在装有 MarkEdit 的 Mac 上打开[安装页](https://maiwulanjiangmaiming.github.io/Markedit-Voice/#zh)，点「添加到 MarkEdit」。从 GitHub 直接下载时，MarkEdit 会提示来源未经审核。核对下载地址与[发布的脚本](https://github.com/MaiwulanjiangMaiming/Markedit-Voice/releases/download/v0.3.0/markedit-voice.js)一致后，确认安装并重启 MarkEdit。打开 Markdown 文件，按 **⌥⌘R** 开始朗读。
+
+如果想手动安装，先打开一次 MarkEdit，再按 **⌘Q** 完全退出。下面两种方法任选一种。
 
 ### 用访达安装
 
@@ -100,7 +104,9 @@ open -a MarkEdit "$PWD/Voice-Demo.md"
 
 ## 更新和卸载
 
-先退出 MarkEdit，按当初的安装方式操作，然后重新打开应用。
+通过「添加到 MarkEdit」安装的用户，可以在 MarkEdit 的扩展管理器中管理或移除插件。要直接更新，请打开新版本的安装页。操作完成后重启 MarkEdit。
+
+如果是手动安装，先退出 MarkEdit，按当初的安装方式操作，然后重新打开应用。
 
 | 安装方式 | 更新 | 卸载 |
 | --- | --- | --- |
@@ -108,6 +114,10 @@ open -a MarkEdit "$PWD/Voice-Demo.md"
 | 终端 | 在克隆的目录里运行 `git pull --ff-only`，再运行 `node scripts/install.js`。 | 在项目目录运行 `node scripts/install.js remove`。 |
 
 安装脚本会保留其他扩展，也不会覆盖或删除手动复制进去的文件。要一并移除 Piper 和下载的所有模型，等辅助程序退出后，把 `~/Library/Application Support/MarkEdit Voice/` 移到废纸篓即可。
+
+## 许可证
+
+MarkEdit Voice 的代码采用 [MIT 许可证](LICENSE)。单独安装的 Piper 运行环境和语音模型各自适用其原有许可。
 
 ## 开发与验证
 

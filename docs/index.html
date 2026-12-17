@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarkEdit Voice · Add to MarkEdit</title>
+  <meta name="description" content="Install MarkEdit Voice for local English and Chinese Markdown narration on macOS.">
+  <style>
+    :root { color-scheme: light dark; --bg:#f6f8fa; --ink:#152524; --muted:#465b5b; --accent:#006b59; --on:#fff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#111719; --ink:#f3f9f9; --muted:#afc1c0; --accent:#64e1c6; --on:#092923; }
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 -apple-system,BlinkMacSystemFont,system-ui,sans-serif; }
+    main { max-width:760px; margin:auto; padding:clamp(20px,5vw,56px) 22px 38px; }
+    header, nav { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; }
+    header { justify-content:space-between; font-size:15px; }
+    header span { display:flex; align-items:center; gap:10px; font-weight:600; }
+    svg { width:25px; height:25px; color:var(--accent); }
+    a { color:var(--accent); text-underline-offset:3px; }
+    h1 { font-size:clamp(35px,7vw,52px); letter-spacing:-.04em; margin:30px 0 4px; line-height:1.15; }
+    p { margin:10px 0 20px; color:var(--muted); }
+    nav { font-size:15px; }
+    .add { padding:12px 20px; background:var(--accent); color:var(--on); border-radius:12px; text-decoration:none; font-size:17px; font-weight:650; }
+    .add:hover { filter:brightness(1.08); }
+    .hint { font-size:14px; margin:14px 0 22px; }
+    img { display:block; width:100%; height:auto; border-radius:16px; box-shadow:0 8px 28px #00151515; }
+    footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:14px; margin-top:20px; }
+    #zh:not(:target), #zh:target ~ #en { display:none; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 14v-2a9 9 0 0 1 18 0v2 M3 13h4v8H5a2 2 0 0 1-2-2z M21 13h-4v8h2a2 2 0 0 0 2-2z"/>
+    </symbol>
+  </svg>
+  <main>
+    <section id="zh" lang="zh-CN">
+      <header><span><svg aria-hidden="true"><use href="#headphones"/></svg>macOS · v0.3.0</span><a href="#en" lang="en">English</a></header>
+      <h1>MarkEdit Voice</h1>
+      <p>按住 Option 点一句话，从那里开始听。插件用 Mac 自带的中英文声音朗读 Markdown，逐句高亮，页面自动滚动。</p>
+      <nav>
+        <a class="add" href="markedit://install-extension?url=https%3A%2F%2Fgithub.com%2FMaiwulanjiangMaiming%2FMarkedit-Voice%2Freleases%2Fdownload%2Fv0.3.0%2Fmarkedit-voice.js">添加到 MarkEdit</a>
+        <a href="https://github.com/MaiwulanjiangMaiming/Markedit-Voice/blob/main/README.zh-CN.md#用访达安装">手动安装</a>
+      </nav>
+      <p class="hint">请在装有 MarkEdit 的 Mac 上打开。此链接从 GitHub 直接安装脚本，MarkEdit 会提示来源未经审核。确认来源后安装，重启应用，按 ⌥⌘R 开始朗读。</p>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="images/follow-zh.png">
+        <img src="images/reading-zh.gif" width="1600" height="736" alt="MarkEdit Voice 逐句跟读和高亮">
+      </picture>
+      <footer><a href="https://github.com/MaiwulanjiangMaiming/Markedit-Voice/blob/main/README.zh-CN.md">使用说明和隐私</a><a href="https://github.com/MaiwulanjiangMaiming/Markedit-Voice/releases/tag/v0.3.0">下载与校验</a></footer>
+    </section>
+    <section id="en">
+      <header><span><svg aria-hidden="true"><use href="#headphones"/></svg>macOS · v0.3.0</span><a href="#zh" lang="zh-CN">简体中文</a></header>
+      <h1>MarkEdit Voice</h1>
+      <p>Option-click a sentence to hear it read aloud. Follow the highlight as MarkEdit scrolls, using the English and Chinese voices on your Mac.</p>
+      <nav>
+        <a class="add" href="markedit://install-extension?url=https%3A%2F%2Fgithub.com%2FMaiwulanjiangMaiming%2FMarkedit-Voice%2Freleases%2Fdownload%2Fv0.3.0%2Fmarkedit-voice.js">Add to MarkEdit</a>
+        <a href="https://github.com/MaiwulanjiangMaiming/Markedit-Voice#with-finder">Install manually</a>
+      </nav>
+      <p class="hint">Open on a Mac with MarkEdit installed. MarkEdit flags direct downloads from GitHub as unreviewed. Check the source, confirm installation and relaunch MarkEdit. Press ⌥⌘R to listen.</p>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="images/follow-en.png">
+        <img src="images/reading-en.gif" width="1600" height="736" alt="MarkEdit Voice sentence highlighting and playback">
+      </picture>
+      <footer><a href="https://github.com/MaiwulanjiangMaiming/Markedit-Voice">Guide and privacy</a><a href="https://github.com/MaiwulanjiangMaiming/Markedit-Voice/releases/tag/v0.3.0">Download and verify</a></footer>
+    </section>
+  </main>
+</body>
+</html>
