@@ -1,93 +1,122 @@
-# MarkEdit Voice 0.3.0
+# MarkEdit Voice
 
-在 MarkEdit 里边读边听 Markdown。点窗口右下方、行列号上方的耳机，或按 **⌥⌘R**，从文档开头播放。试读文件是 [Voice-Demo.md](Voice-Demo.md)，后半段有一篇短故事《雨天书店》。
+**English** · [简体中文](README.zh-CN.md)
 
-## 朗读设置
+Listen to Markdown in [MarkEdit](https://github.com/MarkEdit-app/MarkEdit) on macOS. **Option-click any sentence** to start there, then follow the highlight as the page scrolls. MarkEdit Voice switches between English and Chinese voices sentence by sentence. You can start with the voices already on your Mac.
 
-打开文档后，在 **Extensions → MarkEdit Voice → Settings…** 中进入通用设置。也可以右键点耳机，或者点播放条上的齿轮。点 Done、按 Esc 或点面板外部即可收起。展开动画会遵循 macOS 的“减弱动态效果”设置。
+![MarkEdit Voice reads an excerpt from The Rainy Day Bookshop. The highlight moves with the sentence counter, then the headphones button returns.](docs/images/reading-en.gif)
 
-| 分组 | 用途 |
-|---|---|
-| **Voice** 声音 | 用右上方菜单切换 English voices 和 Chinese voices。点声音名称选用，点 Preview 仅试听。试听会暂停正文，点播放从原句继续。 |
-| **Library** 语音库 | 比较本地普通话模型，查看下载进度，选用或移除已安装的语音包。 |
-| **Follow** 跟读 | 开关句子高亮、修改颜色、设置默认自动滚动。播放条上的跟随按钮只影响本次朗读。 |
-| **Content** 内容 | 单独设置是否读标题和引用。筛选后按原文位置重新定位。 |
-| **General** 通用 | 在 Interface language 选择 English 或简体中文。默认英语，界面即时切换，原生菜单标题下次启动时更新。 |
+*The demo shows a short excerpt in [Markdown View Modes](https://github.com/MarkEdit-app/MarkEdit-preview). Reading and highlighting also work in the standard editor.*
 
-语言设置只影响插件。独立中英文句子各自使用选定的声音。偏好保存在 MarkEdit 的本机网页存储中，键名为 `app.markedit.voice.settings.v1`，不记录正文和文件名。
+[Install](#install) · [Playback controls](#playback-controls) · [Settings](#settings) · [Mandarin voice packs](#mandarin-voice-packs) · [Troubleshooting](#troubleshooting)
 
-## 本地语音库
+## Install
 
-从 **Extensions → MarkEdit Voice → Voice Library…** 打开，也可右键点耳机后选「语音库」。点「试听」不会改动选中的声音。未安装时播放随插件提供的短样本，安装后由本机引擎实时合成。点「使用」才会更改中文朗读声音。点「删除」后需要再次确认，删除正在使用的模型时会切回系统语音。
+Open MarkEdit once, then quit it with **⌘Q**. Choose one of the two methods below. Both use the prebuilt extension in this repository.
 
-| 普通话语音包 | 模型大小 | 样本 |
-|---|---:|---|
-| [Huayan Medium](https://huggingface.co/rhasspy/piper-voices/tree/main/zh/zh_CN/huayan/medium) | 63.2 MB | [22.05 kHz 试听](samples/Huayan-medium.mp3) |
-| [Huayan X-Low](https://huggingface.co/rhasspy/piper-voices/tree/main/zh/zh_CN/huayan/x_low) | 20.6 MB | [16 kHz 试听](samples/Huayan-x-low.mp3) |
+### With Finder
 
-上表不包含共用的 Python 和 Piper 运行环境。本机测试中，X-Low 合成时有声调标记缺失的警告。系统声音可通过 macOS 的[阅读与朗读设置](https://support.apple.com/zh-cn/guide/mac-help/mchlp2290/27/mac/27)下载，插件列出 WebKit 实际提供的本机中英文声音。
+1. [Download the ZIP](https://github.com/MaiwulanjiangMaiming/Markedit-Voice/archive/refs/heads/main.zip) and unzip it. Find `markedit-voice.js` inside the `dist` folder.
+2. In Finder, press **⇧⌘G** and paste `~/Library/Containers/app.cyan.markedit/Data/Documents/`.
+3. Open the `scripts` folder, or create it if it's missing. Copy **only** `markedit-voice.js` into it. If a file with that name is already there, check it before replacing it.
+4. Reopen MarkEdit and open a Markdown file. Look for the headphones above the line and column numbers in the lower-right corner.
 
-## 操作
+### With Terminal
 
-| 想做什么 | 操作 |
-| --- | --- |
-| 开始、暂停、继续 | 点耳机或播放键，也可以用 ⌥⌘R |
-| 清除朗读高亮 | 暂停即可清除并保留续读位置。继续时会重新高亮当前句，读完或停止后自动清除 |
-| 从某一句开始 | 按住 Option 点文字。在编辑区也可以用「扩展 → MarkEdit Voice → 从光标处朗读」 |
-| 跳句 | 两侧的上一句、下一句按钮，或拖动进度条。数字表示句序和总句数 |
-| 换语速 | 点倍速数字循环切换，范围为 0.75× 到 2×。正在播放时会重读当前句 |
-| 临时翻看前文 | 用滚轮或触控板滚动，声音继续播放。点倍速右侧的跟随按钮回到当前句 |
-| 停止 | 点 ×，也可以从扩展菜单停止。改动正文会停止朗读，防止高亮错位 |
-
-## 本地朗读与显示
-
-- 默认使用本地系统声音。中文优先 Tingting，独立英文句优先 Samantha。中英混合的同一句只选一种声音。
-- 打开语音库或使用 Piper 时会按需启动本机辅助程序。它通过带随机令牌的 127.0.0.1 端口逐句接收文本，在内存中返回音频。下载语音包时需要联网，模型和配置文件都通过 SHA-256 校验后才安装。正文不上传、不写入日志。空闲约 5 分钟且无下载任务时，辅助程序会退出。
-- 耳机从右下方展开为居中播放条，关闭时缩回原位。设置从播放条上方展开。系统开启“减弱动态效果”时关闭这些动画。
-- 保留标题、列表、行内代码和链接文字。跳过代码块、表格、图片、链接目标、删除线文字、HTML 块和开头的 YAML 元数据。超长句会拆短。
-- 编辑区通过 CodeMirror 装饰高亮，预览区使用 CSS Custom Highlight，不改写原文件。与 MarkEdit 的 Markdown View Modes 预览插件搭配时，依赖其行号标记。遇到公式、复杂排版或预览文字与原文不一致时，可能高亮整段或无法定位。
-- 目前不保存跨会话进度。0.3.0 的测试环境为 macOS 26.6.2、MarkEdit 1.38.0。其他版本的菜单位置、语音与预览兼容性可能不同。
-
-## 安装和卸载
-
-MarkEdit 通过下面的独立脚本加载插件。
-
-```text
-~/Library/Containers/app.cyan.markedit/Data/Documents/scripts/markedit-voice.js
-```
-
-在项目目录安装已有构建。第一条命令使用 uv、Python 3.11 和 Swift 编译器安装本地引擎。只用系统声音可以跳过这一步。完成后重启 MarkEdit。
+This method needs Git, Node.js and MarkEdit at `/Applications/MarkEdit.app`. Run these commands in Terminal. The last one opens the sample story. The installer uses the bundled script directly.
 
 ```sh
-npm run install:engine
+git clone https://github.com/MaiwulanjiangMaiming/Markedit-Voice.git MarkEdit-Voice
+cd MarkEdit-Voice
 node scripts/install.js
+open -a MarkEdit "$PWD/docs/The-Rainy-Day-Bookshop.md"
 ```
 
-卸载时执行 `npm run remove:voice`，然后重启 MarkEdit。安装脚本保留其他插件，遇到来源不明的同名文件会停止。引擎、虚拟环境和模型位于 `~/Library/Application Support/MarkEdit Voice/`，卸载脚本不会删除此目录。如需一并卸载，待辅助程序退出后可将该目录移至废纸篓。
+## Playback controls
 
-## 开发与验证
+Try [The Rainy Day Bookshop](docs/The-Rainy-Day-Bookshop.md) or the [bilingual demo](Voice-Demo.md). Click the headphones to read from the top. Hold **Option (⌥)** and click a different sentence to jump straight to it.
 
-本机用 Node 26 构建。扩展运行时由 MarkEdit 提供 CodeMirror 和 Lezer，不需要常驻服务。
+| Action | Control |
+| --- | --- |
+| Start, pause or resume | Press **⌥⌘R** or use the play/pause button. Pausing clears the highlight and keeps your place. |
+| Start at the cursor | In the editor, place the cursor in a sentence and choose **Extensions → MarkEdit Voice → Read from Cursor**. |
+| Jump between sentences | Use the previous and next buttons or drag the slider. The counter shows the current sentence and total. |
+| Change speed | Click **1×** to cycle from 0.75× to 2×. Changing speed restarts the current sentence. |
+| Look back while listening | Scroll with the mouse or trackpad. Audio continues. Click the follow button beside the speed to return to the current sentence. |
+| Stop and close | Click **×** or choose **Stop Reading** from the extension menu. Editing the document also stops playback. |
+
+The highlight clears when reading ends. Closing the player clears your position. To pick up later, Option-click the sentence you want.
+
+## Settings
+
+Right-click the headphones, click the gear on the player, or choose **Extensions → MarkEdit Voice → Settings…**. Press **Esc**, click **Done** or click outside the panel to return to the player.
+
+| Choose a voice and speed | Set the highlight and scrolling |
+| --- | --- |
+| ![The Voice tab lists English voices, Preview buttons and six speeds.](docs/images/voice-en.png) | ![The Follow tab shows four highlight colors, a sentence preview and the auto-scroll switch.](docs/images/follow-en.png) |
+
+- **Voice** — Choose **English voices** or **Chinese voices** from the top menu. Click **Preview** to listen, then click a name to select it. A preview pauses the document. Press play to return to the same sentence. When available, the defaults are Samantha for English and Tingting for Chinese.
+- **Follow** — Turn highlighting on or off, pick a color and set the default for auto-scroll. The follow button on the player only affects the current session.
+- **Content** — Choose whether to read headings and block quotes. Lists, inline code and link text are read aloud. Code blocks, tables, images, link destinations, struck-through text, HTML blocks and YAML front matter are skipped.
+- **General** — The interface defaults to English. Choose **Interface language → 简体中文** to switch immediately. Reopen MarkEdit to refresh the macOS menu titles. This setting is independent of the reading voices.
+- **Library** — Preview, download and manage the optional [Mandarin voice packs](#mandarin-voice-packs).
+
+## Mandarin voice packs
+
+The optional Piper engine adds two offline Mandarin voices. Listen to the samples before installing anything.
+
+| Voice | Model size | Sample |
+| --- | ---: | --- |
+| [Huayan Medium](https://huggingface.co/rhasspy/piper-voices/tree/main/zh/zh_CN/huayan/medium) | 63.2 MB | [MP3 · 22.05 kHz](samples/Huayan-medium.mp3) |
+| [Huayan X-Low](https://huggingface.co/rhasspy/piper-voices/tree/main/zh/zh_CN/huayan/x_low) | 20.6 MB | [MP3 · 16 kHz](samples/Huayan-x-low.mp3) |
+
+1. Install [uv](https://docs.astral.sh/uv/) and the Xcode Command Line Tools (`xcode-select --install` if needed).
+2. In Terminal, open the cloned or unzipped project folder and run `bash scripts/install-engine.sh`. The script creates a Python 3.11 environment, installs Piper and builds the local helper. The shared runtime takes additional disk space.
+3. In MarkEdit, choose **Extensions → MarkEdit Voice → Voice Library…**. Click **Download**, wait for the download to finish, then click **Use**. This changes the Chinese voice only.
+
+<img src="docs/images/library-en.png" width="520" alt="Voice Library with Huayan Medium installed and Huayan X-Low available to download.">
+
+**Preview** plays a bundled sample before download and synthesizes speech locally after installation. To remove a pack, click **Remove** and confirm with **Delete**. Removing the active pack switches back to a system voice.
+
+## Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| No headphones | Open a Markdown file. Verify that the file is named `scripts/markedit-voice.js` under the Documents folder above, then quit MarkEdit with **⌘Q** and reopen it. |
+| A voice is missing | Look for **Read & Speak** in macOS System Settings, download a voice for that language, then reopen MarkEdit. The extension lists local voices exposed by WebKit. |
+| A mixed sentence uses one voice | A sentence containing Chinese characters uses the Chinese voice. Put the English text in a separate sentence to switch voices. |
+| The library reports “Local engine unavailable” | Check that the engine installer finished successfully, then click **Retry**. System voices work without the helper. |
+| Highlighting looks different in preview | MarkEdit Voice relies on line markers in the **Markdown View Modes** preview. Formulas and complex layouts can highlight a whole paragraph or miss a match. Try the editor for precise positioning. |
+
+Version 0.3.0 was tested with MarkEdit 1.38.0 on macOS 26.6.2. Huayan X-Low produced missing tone marker warnings in local tests. The player respects the macOS Reduce Motion setting.
+
+## Privacy
+
+The extension uses local voices and saves preferences in MarkEdit’s local storage under `app.markedit.voice.settings.v1`. It does not save the document text, file name or reading history. Highlighting leaves the Markdown file unchanged.
+
+Piper sends one sentence at a time to a helper on `127.0.0.1` using a random session token. Audio stays in memory. The helper exits after about five idle minutes when no download is running. Installing the engine and downloading packs need internet access. The helper verifies the model and configuration files with SHA-256.
+
+## Update or uninstall
+
+Quit MarkEdit first and reopen it afterwards. Use the same method you used to install.
+
+| Method | Update | Uninstall |
+| --- | --- | --- |
+| Finder | Download the latest ZIP and replace your copy of `markedit-voice.js` in `scripts`. | Move that file to the Trash. |
+| Terminal | In the cloned folder, run `git pull --ff-only`, then `node scripts/install.js`. | Run `node scripts/install.js remove` in the project folder. |
+
+The installer leaves other scripts alone and refuses to replace or remove a manually copied file. To remove Piper and all downloaded models as well, wait for the helper to exit, then move `~/Library/Application Support/MarkEdit Voice/` to the Trash.
+
+## Development
+
+The extension was built with Node.js 26. MarkEdit supplies CodeMirror and Lezer at runtime.
 
 ```sh
 npm ci
 npm test
 npm run build
-npm run deploy
 ```
 
-`npm run deploy` 会重新构建并安装。重启 MarkEdit 后，在此目录执行以下命令，等示例文档加载完再运行最后一行。
+`npm run deploy` rebuilds and installs the extension. For the integration test, install the local engine and restart MarkEdit. Run `open -a MarkEdit "$PWD/Voice-Demo.md"`, wait for the document to load, then run `npm run smoke`. Allow Terminal to automate MarkEdit if prompted. The test plays quiet audio and restores the original preferences afterwards.
 
-```sh
-open -a MarkEdit "$PWD/Voice-Demo.md"
-npm run smoke
-```
-
-集成测试需要本地引擎。测试通过 AppleScript 在空闲的示例文档里检查面板、语音库、设置、播放、暂停、跳句、调速、滚动、读完与重播。安装了 Medium 时也会验证本地合成。测试临时更改插件偏好并在结束时恢复，不会修改系统音量。若 macOS 询问自动化权限，目标应用为 MarkEdit。
-
-- `src/markdown.js` 解析 Markdown 并保存每句的原文位置。
-- `src/player.js` 管理语音队列和播放状态。
-- `src/highlight.js` 处理编辑区与预览的定位和高亮。
-- `src/main.js` 和 `src/panel.css` 实现扩展菜单和悬浮播放条。
-- `src/settings.js`、`src/preferences.js` 和 `src/i18n.js` 负责分组面板、偏好保存和界面语言。
-- `src/library.js`、`src/engine.js` 和 `engine/` 管理语音包和本机合成。
+See [Markdown parsing](src/markdown.js), [playback](src/player.js), [highlighting](src/highlight.js), [the player UI](src/main.js), [settings](src/settings.js) and [the local engine](engine/).
