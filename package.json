@@ -1,11 +1,12 @@
 {
   "name": "markedit-voice",
   "version": "0.3.0",
+  "license": "MIT",
   "description": "Local sentence-by-sentence Markdown narration for MarkEdit on macOS",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --platform=browser --target=safari17 --format=iife --external:markedit-api --external:@codemirror/* --external:@lezer/* --loader:.css=text --loader:.mp3=dataurl --outfile=dist/markedit-voice.js",
+    "build": "esbuild src/main.js --bundle --banner:js=\"/*! $(cat LICENSE) */\" --platform=browser --target=safari17 --format=iife --external:markedit-api --external:@codemirror/* --external:@lezer/* --loader:.css=text --loader:.mp3=dataurl --outfile=dist/markedit-voice.js",
     "test": "node --test test/*.test.js",
     "deploy": "npm run build && node scripts/install.js",
     "remove:voice": "node scripts/install.js remove",
